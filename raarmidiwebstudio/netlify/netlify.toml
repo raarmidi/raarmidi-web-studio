@@ -1,0 +1,3 @@
+[build]
+  command = "pip install -r netlify/functions/gemini-chat/requirements.txt"
+  functions = "netlify/functions"

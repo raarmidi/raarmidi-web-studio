@@ -1,0 +1,957 @@
+:root {
+    --primary-color: #03313d;
+    --text-color: #212529;
+    --text-muted-color: #6c757d;
+    --bg-color: #F8F9FA;
+    --bg-white: #FFFFFF;
+    --border-color: #dee2e6;
+    --font-family: 'Inter', sans-serif;
+}
+
+/* style.css -> :root bloğunun altına ekle */
+
+/* ===================================================================
+   TEMA DEĞİŞKENLERİ (Açık ve Koyu Mod)
+   =================================================================== */
+
+/* Açık Tema (Varsayılan) */
+:root {
+    --primary-color: #03313d;
+    --primary-rgb: 3, 49, 61;
+    --secondary-color: #1a202c;
+    --text-color: #2d3748;
+    --text-muted-color: #718096;
+    --bg-color: #f7fafc;
+    --bg-white: #ffffff;
+    --border-color: #e2e8f0;
+    --font-family: 'Inter', sans-serif;
+    /* Geçiş efekti için */
+    --transition-speed: 0.3s;
+}
+
+/* Koyu Tema Stilleri */
+/* style.css -> body.dark-mode bloğunu bununla değiştir */
+
+/* Koyu Tema Stilleri */
+body.dark-mode {
+    --secondary-color: #edf2f7; /* Başlıklar (Parlak Beyaz) */
+    --text-color: #2f3f50; /* Normal Metin (Açık Gri) */
+    --text-muted-color: #e3e4e4; /* Soluk Metin (Daha Az Parlak Gri) - DÜZELTİLDİ */
+    --bg-color: #1a202c; /* Ana Zemin (Koyu Mavi-Gri) */
+    --bg-white: #2d3748; /* Kart Zeminleri (Daha Açık Mavi-Gri) */
+    --border-color: #4a5568; /* Sınırlar */
+    
+}
+
+/* Renk geçişlerini yumuşatmak için */
+body, .site-header, .card, .portfolio-item, .testimonial-card, .form-container, .btn {
+    transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease, border-color var(--transition-speed) ease;
+}
+
+/* style.css -> Dosyanın en sonuna ekle */
+
+/* ===================================================================
+   TEMA DÜZELTMELERİ (Okunabilirlik Garantisi)
+   =================================================================== */
+
+/* Koyu mod aktifken, Bootstrap'in .text-muted sınıfını doğrudan hedefle ve rengini ez */
+body.dark-mode .text-muted {
+    color: #a0aec0 !important; /* Bu renk, koyu zeminde okunaklı bir gri tonudur */
+}
+
+/* Koyu mod aktifken, footer'daki linklerin rengini de daha belirgin yapalım */
+body.dark-mode .site-footer a {
+    color: rgba(255, 255, 255, 0.8) !important;
+}
+
+body.dark-mode .site-footer a:hover {
+    color: #ffffff !important;
+}
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+.btn-primary { background-color: var(--primary-color) !important; border-color: var(--primary-color) !important; padding: .75rem 1.5rem; border-radius: 50px; font-weight: 500; transition: all 0.3s ease; }
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 4px 15px rgba(3, 49, 61, 0.2); }
+.navbar-brand { font-weight: 800; color: var(--primary-color) !important; }
+.nav-link { font-weight: 500; transition: color 0.3s ease; }
+.nav-link:hover { color: var(--primary-color) !important; }
+.site-header { background-color: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border-color); }
+
+/* Sections */
+.hero { min-height: 80vh; display: flex; align-items: center; }
+.hero-subtitle { max-width: 700px; }
+.animated-divider { height: 4px; width: 80px; margin: 0 auto; background-color: var(--primary-color); border-radius: 2px; transform: scaleX(0); }
+.section-header { max-width: 600px; margin-left: auto; margin-right: auto; }
+.stats-section .stat-number { color: var(--primary-color); }
+.services .card { border: 1px solid var(--border-color); text-align: left; transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.services .card:hover { transform: translateY(-5px); box-shadow: 0 .5rem 1rem rgba(0,0,0,.1); }
+/* style.css -> Önceki "Why Us" ve paralaks stillerini silip, bunu yapıştır */
+
+/* Neden Biz (Why Us) Bölümü */
+.why-us-section { 
+    background-color: var(--bg-color);
+}
+
+.why-us-section .list-unstyled h5 { 
+    color: var(--secondary-color); 
+}
+
+/* Paralaks için sarmalayıcı - BU EN ÖNEMLİ KISIM */
+.why-us-image-wrapper {
+    border-radius: .5rem;
+    overflow: hidden; /* İçindeki resmin taşmasını engeller */
+    height: 100%; /* Kapsayıcının yüksekliğini doldurur */
+}
+
+/* Paralaks uygulanacak görsel */
+.why-us-image-wrapper img {
+    width: 100%;
+    height: 120%; /* Hareket payı için %20 daha uzun */
+    object-fit: cover; /* Oranları korur */
+}
+.portfolio-item { border-radius: .5rem; overflow: hidden; position: relative; box-shadow: 0 .125rem .25rem rgba(0,0,0,.075); }
+.portfolio-link { display: block; position: relative; }
+.portfolio-hover-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(3, 49, 61, 0.8); display: flex; justify-content: center; align-items: center; color: white; opacity: 0; transition: opacity 0.3s ease; }
+.portfolio-link:hover .portfolio-hover-overlay { opacity: 1; }
+.portfolio-item img { display: block; width: 100%; }
+.portfolio-caption { padding: 1.5rem; background-color: var(--bg-white); }
+.portfolio-caption h4 { font-size: 1.25rem; font-weight: 700; }
+
+/* Testimonials */
+.testimonials { background-color: var(--bg-color); }
+.testimonial-card { background-color: var(--bg-white); padding: 2.5rem; border-radius: .5rem; border: 1px solid var(--border-color); text-align: center; max-width: 800px; margin: 0 auto; }
+.testimonial-text { font-size: 1.25rem; font-style: italic; color: #495057; }
+.testimonial-author { margin-top: 1.5rem; font-weight: 700; color: var(--primary-color); }
+.testimonials-slider .swiper-pagination-bullet-active { background-color: var(--primary-color); }
+
+/* Footer */
+.site-footer { background-color: var(--text-color); color: #a0a0a0; }
+.footer-title { color: white; font-weight: 700; margin-bottom: 1rem; }
+.site-footer a { color: #a0a0a0; text-decoration: none; transition: color 0.3s ease; }
+.site-footer a:hover { color: white; }
+.social-icon { display: inline-flex; width: 40px; height: 40px; background-color: rgba(255,255,255,0.1); justify-content: center; align-items: center; border-radius: 50%; margin-right: 0.5rem; color: white; transition: all 0.3s ease; }
+.social-icon:hover { background-color: var(--primary-color); transform: translateY(-3px); }
+
+
+.back-to-top { position: fixed; visibility: hidden; opacity: 0; right: 15px; bottom: 15px; z-index: 99; background: var(--primary-color); width: 40px; height: 40px; border-radius: 50px; transition: all 0.4s; }
+.back-to-top i { font-size: 1.5rem; color: #fff; }
+.back-to-top.active { visibility: visible; opacity: 1; }
+
+
+[data-anim] { opacity: 0; transform: translateY(30px); }
+
+
+
+.site-header.scrolled {
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+}
+
+/* Süreç Bölümü */
+.process { background-color: var(--bg-color); }
+.process .section-header { color: var(--text-color); }
+.process .section-subtitle { color: var(--text-muted-color); }
+.process-step {
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.05);
+    transition: background-color 0.4s ease;
+}
+.process-step:last-child { border-right: none; }
+.process-step:hover { background-color: rgba(255,255,255,0.03); }
+.step-icon {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    display: inline-block;
+}
+.step-title {
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+.step-text {
+    font-size: 0.9rem;
+    color: var(--text-muted-color);
+}
+@media (max-width: 991px) {
+    .process-step { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .process-step:last-child { border-bottom: none; }
+}
+
+
+/* Yaptığımız İşler (Portfolyo) Bölümü */
+.portfolio {
+    position: relative;
+    overflow: hidden; 
+}
+
+.portfolio-filters .btn {
+    margin: 0 0.5rem;
+    border-radius: 50px;
+    padding: 0.5rem 1.5rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+.portfolio-filters .btn.active {
+    background-color: var(--primary-color) !important;
+    color: white !important;
+    border-color: var(--primary-color) !important;
+}
+
+
+.portfolio-grid {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.portfolio-grid-item {
+   
+    transition: transform 0.6s ease, opacity 0.6s ease;
+}
+
+.portfolio-item {
+    background-color: var(--bg-white);
+    border-radius: .5rem;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    height: 100%;
+}
+
+.portfolio-link { display: block; position: relative; overflow: hidden; }
+.portfolio-link img { display: block; width: 100%; height: auto; transition: transform 0.4s ease; }
+.portfolio-link:hover img { transform: scale(1.05); }
+
+.portfolio-hover-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(3, 49, 61, 0.8);
+    display: flex; justify-content: center; align-items: center;
+    color: white; opacity: 0; transition: opacity 0.3s ease;
+}
+.portfolio-link:hover .portfolio-hover-overlay { opacity: 1; }
+
+.portfolio-caption { padding: 1.5rem; }
+.portfolio-caption h4 { font-size: 1.25rem; font-weight: 700; color: var(--text-color); }
+.portfolio-caption p { color: var(--text-muted-color); margin-bottom: 0; }
+
+/* CTA Bölümü */
+.cta-section {
+    position: relative;
+    padding: 8rem 0;
+    overflow: hidden;
+}
+.video-background {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 1;
+}
+.video-background video {
+    width: 100%; height: 100%;
+    object-fit: cover;
+}
+.cta-overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(3, 49, 61, 0.85);
+    z-index: 2;
+}
+.cta-content {
+    position: relative;
+    z-index: 3;
+}
+.cta-content .btn-light {
+    color: var(--primary-color);
+    font-weight: 700;
+}
+/* PORTFOLYO BÖLÜMÜ  */
+.portfolio {
+    position: relative;
+}
+
+.portfolio-filters .btn {
+    margin: 0 0.5rem;
+    border-radius: 50px;
+    padding: 0.5rem 1.5rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.portfolio-filters .btn.active {
+    background-color: var(--primary-color) !important;
+    color: white !important;
+    border-color: var(--primary-color) !important;
+}
+
+/* Portfolyo Grid ve Elemanları */
+.portfolio-grid {
+    position: relative;
+}
+
+.portfolio-item {
+    background-color: var(--bg-white);
+    border-radius: .5rem;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    height: 100%;
+}
+
+.portfolio-link {
+    display: block;
+    position: relative;
+    overflow: hidden;
+}
+
+.portfolio-link img {
+    display: block;
+    width: 100%;
+    transition: transform 0.4s ease;
+}
+
+.portfolio-link:hover img {
+    transform: scale(1.05);
+}
+
+.portfolio-hover-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(3, 49, 61, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.portfolio-link:hover .portfolio-hover-overlay {
+    opacity: 1;
+}
+
+.portfolio-caption {
+    padding: 1.5rem;
+}
+
+.portfolio-caption h4 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+.portfolio-caption p {
+    color: var(--text-muted-color);
+    margin-bottom: 0;
+}
+
+/* Isotope Animasyonları için */
+.portfolio-grid-item {
+    transition: transform 0.6s ease, opacity 0.6s ease;
+}
+
+.portfolio-grid-item.isotope-hidden {
+  opacity: 0;
+  transform: scale(0.8);
+  z-index: -1; 
+}
+
+
+/* Ekibimiz Bölümü */
+.team-section {
+    background-color: var(--bg-color); 
+}
+.team-card {
+    text-align: center;
+}
+.team-image-wrapper {
+    position: relative;
+    border-radius: 1rem;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+.team-image {
+    width: 100%;
+    transition: transform 0.4s ease;
+    max-height: 350px;
+    object-fit: cover;
+}
+.team-card:hover .team-image {
+    transform: scale(1.05);
+}
+.team-info {
+    padding: 0 1rem;
+}
+.team-name {
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--text-color);
+}
+.team-title {
+    color: var(--primary-color);
+    font-weight: 500;
+}
+
+/* Gelişmiş Metin Animasyonu için */
+[data-anim="text-reveal"] .char {
+    display: inline-block;
+    opacity: 0; 
+}
+
+/* Gelişmiş Resim Animasyonu için */
+#why-us img {
+    clip-path: inset(0% 0% 0% 0%); 
+}
+/* Blog Tanıtım Bölümü */
+.blog-card {
+    border: 1px solid var(--border-color);
+    box-shadow: none;
+    transition: all 0.3s ease;
+}
+.blog-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 .5rem 1rem rgba(0,0,0,.1);
+}
+.blog-card .card-img-top {
+    aspect-ratio: 16/10;
+    object-fit: cover;
+}
+.blog-card .card-body a {
+    text-decoration: none;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+.blog-card .card-meta {
+    font-size: 0.8rem;
+    color: var(--text-muted-color);
+    text-transform: uppercase;
+}
+/* Hizmet Detay Sayfası Stilleri */
+.page-header {
+    background-color: var(--bg-color);
+}
+.page-header h1 {
+    color: var(--primary-color);
+}
+
+.service-detail-content h3 {
+    color: var(--primary-color);
+}
+
+.service-detail-content ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.service-detail-content ul li {
+    padding-left: 2rem;
+    position: relative;
+    margin-bottom: 1rem;
+}
+
+.service-detail-content ul li::before {
+    content: '\f26a'; 
+    font-family: 'bootstrap-icons';
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: var(--primary-color);
+    font-size: 1.2rem;
+}
+
+.form-container {
+    background-color: var(--bg-color);
+    border: 1px solid var(--border-color);
+}
+.form-container .form-label {
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+
+/* Form Durum Mesajları Stilleri */
+.form-message {
+    padding: 1rem 1.5rem;
+    border-radius: .5rem;
+    display: flex;
+    align-items: center;
+    opacity: 0; 
+    transform: translateY(20px);
+    animation: fadeInUp 0.5s ease forwards;
+}
+
+.form-message.success {
+    background-color: #d1e7dd; 
+    color: #0f5132;
+    border: 1px solid #badbcc;
+}
+
+.form-message.error {
+    background-color: #f8d7da; 
+    color: #842029;
+    border: 1px solid #f5c2c7;
+}
+
+.form-message i {
+    font-size: 1.5rem;
+    margin-right: 1rem;
+}
+
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Animasyonlu Tik İkonu Stilleri */
+.success-checkmark {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: block;
+  stroke-width: 2;
+  stroke: #0f5132;
+  stroke-miterlimit: 10;
+  box-shadow: inset 0px 0px 0px #0f5132;
+  animation: fill .4s ease-in-out .4s forwards, scale .3s ease-in-out .9s both;
+  margin-right: 1rem;
+}
+.success-checkmark__circle {
+  stroke-dasharray: 166;
+  stroke-dashoffset: 166;
+  stroke-width: 2;
+  stroke-miterlimit: 10;
+  stroke: #0f5132;
+  fill: #d1e7dd;
+  animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+}
+.success-checkmark__check {
+  transform-origin: 50% 50%;
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.8s forwards;
+}
+@keyframes stroke {
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes scale {
+  0%, 100% {
+    transform: none;
+  }
+  50% {
+    transform: scale3d(1.1, 1.1, 1);
+  }
+}
+@keyframes fill {
+  100% {
+    box-shadow: inset 0px 0px 0px 30px #d1e7dd;
+  }
+}
+
+
+/* Eğitimler Bölümü */
+.egitimler-section {
+    background-color: var(--bg-color); 
+}
+.egitim-card {
+    background-color: var(--bg-white);
+    border: 1px solid var(--border-color);
+    border-radius: .75rem;
+    padding: 2rem;
+    text-align: center;
+    transition: all 0.3s ease-in-out;
+    height: 100%;
+}
+.egitim-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 1rem 2rem rgba(0,0,0,.1);
+    border-color: var(--primary-color);
+}
+.egitim-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 1.5rem auto;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    color: #fff;
+}
+.egitim-title {
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--text-color);
+}
+.egitim-text {
+    color: var(--text-muted-color);
+    font-size: 0.95rem;
+}
+
+
+.html-icon { background-color: #E44D26; }
+.css-icon { background-color: #264DE4; }
+.bootstrap-icon { background-color: #7952B3; }
+.js-icon { background-color: #F0DB4F; }
+
+.js-icon i { color: #323330; } 
+
+/* Eğitim Kartı Link Stili */
+.egitim-card-link {
+    text-decoration: none; 
+    color: inherit;
+}
+.egitim-card-link:hover {
+    color: inherit;
+}
+
+   /* YAZI DETAY SAYFASI TASARIMI  */
+  
+
+/* Yazı Başlığı Alanı */
+.page-header.yazi-header {
+    background-color: var(--bg-white);
+    padding-top: 5rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid var(--border-color);
+}
+.page-header #yazi-meta {
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+.page-header #yazi-basligi {
+    color: var(--secondary-color);
+}
+.yazi-meta-bilgileri {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+.image-fluid {
+    max-width: 500px;
+    max-height: 600px;
+}
+.yazar-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.9rem;
+}
+.yazar-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+
+/* Yazı İçeriği Alanı */
+.yazi-content {
+    background-color: var(--bg-white);
+}
+
+.article-body {
+    font-size: 1.125rem; 
+    line-height: 1.8;
+    color: var(--text-color);
+}
+
+.article-body p,
+.article-body ul,
+.article-body ol {
+    margin-bottom: 1.5rem;
+}
+
+.article-body h2,
+.article-body h3,
+.article-body h4 {
+    font-weight: 700;
+    color: var(--secondary-color);
+    margin-top: 3rem;
+    margin-bottom: 1.25rem;
+    line-height: 1.4;
+}
+
+.article-body h2 { font-size: 2rem; }
+.article-body h3 { font-size: 1.75rem; }
+.article-body h4 { font-size: 1.5rem; }
+
+.article-body a {
+    color: var(--primary-color);
+    text-decoration: none;
+    background-image: linear-gradient(var(--primary-color), var(--primary-color));
+    background-position: 0% 100%;
+    background-repeat: no-repeat;
+    background-size: 0% 2px;
+    transition: background-size .3s;
+}
+.article-body a:hover {
+    background-size: 100% 2px;
+}
+
+.article-body ul, .article-body ol {
+    padding-left: 1.5rem;
+}
+
+.article-body code {
+    background-color: var(--bg-color);
+    border: 1px solid var(--border-color);
+    padding: 0.2rem 0.5rem;
+    border-radius: 6px;
+    font-size: 0.9em;
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
+}
+
+.article-body pre {
+    background-color: var(--secondary-color);
+    color: #f8f8f2;
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    overflow-x: auto;
+    margin-bottom: 1.5rem;
+}
+.article-body pre code {
+    background: none;
+    border: none;
+    padding: 0;
+}
+
+.article-body blockquote {
+    border-left: 3px solid var(--primary-color);
+    padding-left: 2rem;
+    margin: 2.5rem 0;
+    font-size: 1.2rem;
+    font-style: italic;
+    color: var(--text-muted-color);
+}
+
+.article-body img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 0.5rem;
+    margin: 2.5rem 0;
+}
+
+.article-body hr {
+    border: none;
+    border-top: 1px solid var(--border-color);
+    margin: 4rem 0;
+}
+
+/* style.css -> Dosyanın en sonuna ekle */
+
+/* ===================================================================
+   ÇEREZ (COOKIE) ONAY BANNER'I STİLLERİ
+   =================================================================== */
+.cookie-banner {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: var(--bg-white);
+    color: var(--text-color);
+    padding: 1rem 0;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+    z-index: 1050; /* Navbar'dan biraz daha üstte olabilir */
+    
+    /* Başlangıçta gizli ve aşağıda */
+    transform: translateY(100%);
+    visibility: hidden;
+    opacity: 0;
+    
+    transition: transform 0.5s ease, opacity 0.5s ease, visibility 0.5s;
+}
+
+.cookie-banner.show {
+    transform: translateY(0);
+    visibility: visible;
+    opacity: 1;
+}
+
+.cookie-text {
+    font-size: 0.9rem;
+    margin-right: 1rem;
+}
+
+/* Koyu Tema Uyumluluğu */
+body.dark-mode .cookie-banner {
+    background-color: var(--secondary-color); /* Koyu tema başlık rengiyle uyumlu */
+    color: var(--bg-color);
+    box-shadow: 0 -2px 15px rgba(0,0,0,0.3);
+}
+
+/* Mobil için metni ve butonu alt alta getir */
+@media (max-width: 768px) {
+    .cookie-banner .container {
+        flex-direction: column;
+        text-align: center;
+    }
+    .cookie-text {
+        margin-right: 0;
+        margin-bottom: 1rem;
+    }
+}
+
+/* style.css -> Dosyanın en sonuna ekle */
+
+/* ===================================================================
+   YAPAY ZEKA ASİSTAN CHAT STİLLERİ
+   =================================================================== */
+
+/* style.css -> Mevcut #ai-chat-container stilini bununla değiştir */
+
+#ai-chat-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9999; /* Diğer her şeyden üstte olmasını garantiler */
+    /* Boyutları doğrudan burada tanımlayarak JS'e yardımcı olalım */
+    width: 60px;
+    height: 60px;
+}
+/* Sohbeti Açma Butonu (Küçük Hali) */
+.chat-toggle-btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    font-size: 1.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+     opacity: 1; /* Görünür olduğundan emin ol */
+    visibility: visible; /* Görünür olduğundan emin ol */
+    position: relative; /* z-index'in çalışması için */
+    z-index: 2;
+}
+.chat-toggle-btn:hover {
+    transform: scale(1.1);
+}
+
+/* Sohbet Penceresi (Açılmış Hali) */
+.chat-window {
+    width: 60px; /* Başlangıç boyutu toggle butonu ile aynı */
+    height: 60px;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    background-color: var(--bg-white);
+    border-radius: 30px; /* Başlangıçta tam yuvarlak */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    
+    /* Başlangıçta gizli */
+    visibility: hidden;
+    opacity: 0;
+    transform: scale(0.8);
+
+    /* Bu transition, "Dinamik Ada" efektini yaratır */
+    transition: all 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+}
+
+/* Sohbet penceresi AÇIK olduğunda */
+.chat-window.open {
+    width: 350px;
+    height: 500px;
+    border-radius: 15px; /* Köşeleri daha az yuvarlak yap */
+    visibility: visible;
+    opacity: 1;
+    transform: scale(1);
+}
+/* Toggle butonu pencere açıkken gizlenir */
+.chat-window.open + .chat-toggle-btn {
+    transform: scale(0);
+    opacity: 0;
+}
+
+/* Pencere İçeriği Stilleri */
+.chat-header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+}
+.header-content { display: flex; align-items: center; }
+.avatar { width: 40px; height: 40px; background-color: rgba(255,255,255,0.2); border-radius: 50%; display: flex; justify-content: center; align-items: center; font-weight: bold; margin-right: 10px; }
+.agent-name { font-weight: 700; display: block; }
+.agent-status { font-size: 0.8rem; opacity: 0.8; }
+.chat-close-btn { background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer; opacity: 0.8; transition: opacity 0.3s; }
+.chat-close-btn:hover { opacity: 1; }
+
+.chat-messages {
+    flex-grow: 1;
+    padding: 1rem;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+.chat-message {
+    padding: 0.75rem 1rem;
+    border-radius: 15px;
+    max-width: 80%;
+    line-height: 1.5;
+}
+.message-user {
+    background-color: var(--primary-color);
+    color: white;
+    border-bottom-right-radius: 5px;
+    align-self: flex-end;
+}
+.message-assistant {
+    background-color: var(--bg-color);
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    border-bottom-left-radius: 5px;
+    align-self: flex-start;
+}
+.message-assistant-error {
+    background-color: #f8d7da;
+    color: #842029;
+    align-self: flex-start;
+}
+
+.chat-form {
+    display: flex;
+    padding: 0.75rem;
+    border-top: 1px solid var(--border-color);
+    flex-shrink: 0;
+}
+
+/* style.css en altına */
+.typing-indicator span {
+    height: 8px; width: 8px;
+    background-color: #9db0b5;
+    border-radius: 50%;
+    display: inline-block;
+    animation: bounce 1.4s infinite ease-in-out both;
+}
+.typing-indicator span:nth-of-type(2) { animation-delay: -0.32s; }
+.typing-indicator span:nth-of-type(3) { animation-delay: -0.16s; }
+@keyframes bounce {
+  0%, 80%, 100% { transform: scale(0); }
+  40% { transform: scale(1.0); }
+}
